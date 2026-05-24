@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>T & H Store – Téléphonie & High Tech</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --blue-dark:   #0d2a6e;
+      --blue:        #1a4bd4;
+      --blue-light:  #4a80f5;
+      --violet:      #7b2ff7;
+      --violet-light:#9d5cff;
+      --black:       #0e0e14;
+      --gray-dark:   #1c1c2e;
+      --gray:        #3a3a50;
+      --gray-light:  #c5c8d8;
+      --white:       #ffffff;
+      --bg:          #f4f6fb;
+      --card-bg:     #ffffff;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Manrope', sans-serif; background: var(--bg); color: var(--black); overflow-x: hidden; }
+
+    /* TOP BAR */
+    .topbar { background: var(--blue-dark); color: var(--gray-light); font-size: 0.78rem; padding: 6px 40px; display: flex; justify-content: space-between; align-items: center; letter-spacing: 0.03em; }
+    .topbar a { color: var(--gray-light); text-decoration: none; margin-left: 18px; }
+    .topbar a:hover { color: var(--violet-light); }
+
+    /* HEADER */
+    header { background: var(--white); padding: 14px 40px; display: flex; align-items: center; gap: 24px; box-shadow: 0 2px 16px rgba(26,75,212,0.08); position: sticky; top: 0; z-index: 100; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+    .logo-icon { position: relative; width: 36px; height: 42px; }
+    .logo-icon svg { width: 100%; height: 100%; }
+    .logo-text { display: flex; flex-direction: column; line-height: 1; }
+    .logo-main { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.45rem; display: flex; align-items: center; gap: 2px; }
+    .logo-t { color: var(--blue-dark); }
+    .logo-amp { color: var(--gray); font-weight: 400; font-size: 1.1rem; margin: 0 2px; }
+    .logo-h { color: var(--violet); }
+    .logo-store { font-family: 'Montserrat', sans-serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.25em; color: var(--violet); text-transform: uppercase; margin-top: 1px; }
+    .search-bar { flex: 1; display: flex; align-items: center; background: var(--bg); border: 1.5px solid #d0d5e8; border-radius: 8px; overflow: hidden; transition: border-color 0.2s; }
+    .search-bar:focus-within { border-color: var(--blue); }
+    .search-bar input { flex: 1; border: none; background: transparent; padding: 10px 16px; font-family: 'Manrope', sans-serif; font-size: 0.9rem; outline: none; }
+    .search-bar button { background: var(--blue); border: none; color: white; padding: 10px 18px; cursor: pointer; font-size: 1rem; transition: background 0.2s; }
+    .search-bar button:hover { background: var(--blue-dark); }
+    .header-icons { display: flex; align-items: center; gap: 20px; }
+    .header-icon { display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; color: var(--black); font-size: 0.7rem; font-weight: 600; cursor: pointer; transition: color 0.2s; }
+    .header-icon:hover { color: var(--violet); }
+    .header-icon svg { width: 22px; height: 22px; }
+    .cart-badge { position: relative; }
+    .cart-badge span { position: absolute; top: -6px; right: -8px; background: var(--violet); color: white; font-size: 0.6rem; font-weight: 700; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+    /* NAVBAR */
+    nav { background: var(--blue-dark); padding: 0 40px; display: flex; align-items: stretch; gap: 0; }
+    .nav-cat-btn { background: var(--blue); color: white; border: none; padding: 13px 22px; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; letter-spacing: 0.02em; transition: background 0.2s; }
+    .nav-cat-btn:hover { background: var(--violet); }
+    .nav-links { display: flex; align-items: stretch; list-style: none; gap: 0; }
+    .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-family: 'Montserrat', sans-serif; font-size: 0.83rem; font-weight: 600; padding: 13px 18px; display: block; transition: color 0.2s, background 0.2s; letter-spacing: 0.02em; }
+    .nav-links a:hover, .nav-links a.active { color: white; background: rgba(255,255,255,0.08); }
+    .nav-links a.active { border-bottom: 2px solid var(--violet-light); }
+    .nav-promo { margin-left: auto; color: #ffdd57; font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 700; padding: 13px 0; letter-spacing: 0.04em; display: flex; align-items: center; gap: 6px; }
+
+    /* HERO SLIDER WITH VIDEO BACKGROUND */
+    .hero { position: relative; overflow: hidden; height: 420px; }
+    .hero-video-bg { background: linear-gradient(120deg, #0d2a6e 0%, #1a4bd4 60%, #2d3a8e 100%); }
+    .hero-video-full {
+      position: absolute;
+      top: 50%;
+      right: 60px;
+      transform: translateY(-50%);
+      width: 48%;
+      height: 88%;
+      object-fit: cover;
+      z-index: 1;
+      border-radius: 18px;
+      box-shadow: 0 16px 60px rgba(0,0,0,0.45);
+    }
+    .hero-slide { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 80px; opacity: 1; z-index: 2; background: transparent; }
+    .hero-slide::before { content: none; }
+    .hero-content { flex: 1; z-index: 2; position: relative; max-width: 45%; }
+    .hero-badge { display: inline-block; background: var(--violet); color: white; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 16px; }
+    .hero h1 { font-family: 'Montserrat', sans-serif; font-size: 2.9rem; font-weight: 900; color: white; line-height: 1.1; margin-bottom: 10px; }
+    .hero h1 span { color: #7dd3fc; }
+    .hero p { color: rgba(255,255,255,0.75); font-size: 1rem; margin-bottom: 28px; max-width: 380px; }
+    .hero-btn { display: inline-block; background: var(--white); color: var(--blue-dark); font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.88rem; padding: 13px 32px; border-radius: 6px; text-decoration: none; letter-spacing: 0.04em; transition: all 0.2s; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+    .hero-btn:hover { background: var(--violet); color: white; transform: translateY(-2px); }
+    .hero-product-img { position: absolute; right: 60px; bottom: 0; height: 110%; width: auto; object-fit: contain; filter: drop-shadow(0 10px 40px rgba(0,0,0,0.35)); }
+    .hero-dots { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 3; }
+    .hero-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.35); cursor: pointer; transition: all 0.3s; border: none; }
+    .hero-dot.active { background: white; width: 24px; border-radius: 4px; }
+
+    /* SECTIONS */
+    .section { padding: 60px 40px; }
+    .section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 36px; }
+    .section-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.7rem; color: var(--blue-dark); position: relative; }
+    .section-title::after { content: ''; display: block; width: 48px; height: 4px; background: var(--violet); border-radius: 2px; margin-top: 6px; }
+    .see-all { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.82rem; color: var(--blue); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 2px solid transparent; transition: all 0.2s; }
+    .see-all:hover { color: var(--violet); border-color: var(--violet); }
+
+    /* CATEGORIES */
+    .categories-section { background: var(--white); }
+    .categories-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+    .cat-card { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 10px 18px; border-radius: 12px; border: 1.5px solid #e5e8f5; text-decoration: none; color: var(--black); transition: all 0.25s; cursor: pointer; background: var(--white); }
+    .cat-card:hover { border-color: var(--violet); box-shadow: 0 6px 24px rgba(123,47,247,0.12); transform: translateY(-4px); }
+    .cat-icon { width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; overflow: hidden; transition: all 0.25s; }
+    .cat-icon img { width: 52px; height: 52px; object-fit: contain; }
+    .cat-card:hover .cat-icon { transform: scale(1.1); }
+    .cat-label { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.8rem; text-align: center; color: var(--gray-dark); }
+    .cat-count { font-size: 0.7rem; color: var(--gray); }
+
+    /* PROMO BANNER */
+    .promo-banner { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; padding: 0 40px 40px; }
+    .promo-card { border-radius: 14px; padding: 36px 40px; position: relative; overflow: hidden; min-height: 180px; display: flex; flex-direction: column; justify-content: center; }
+    .promo-card-main { background: linear-gradient(120deg, var(--blue-dark) 0%, var(--blue) 100%); color: white; }
+    .promo-card-secondary { background: linear-gradient(120deg, #3b0764 0%, var(--violet) 100%); color: white; }
+    .promo-card h2 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.6rem; margin-bottom: 6px; }
+    .promo-card p { opacity: 0.85; font-size: 0.9rem; margin-bottom: 16px; }
+    .promo-tag { display: inline-block; background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 12px; }
+    .promo-btn { display: inline-block; background: white; color: var(--blue-dark); font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.8rem; padding: 10px 24px; border-radius: 6px; text-decoration: none; letter-spacing: 0.04em; transition: all 0.2s; width: fit-content; }
+    .promo-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+    .promo-product-img { position: absolute; right: 20px; bottom: 0; height: 140px; width: auto; object-fit: contain; filter: drop-shadow(0 4px 16px rgba(0,0,0,0.3)); opacity: 0.9; }
+
+    /* PRODUCTS */
+    .products-section { background: var(--bg); }
+    .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .product-card { background: var(--white); border-radius: 14px; overflow: hidden; border: 1.5px solid #e5e8f5; transition: all 0.25s; position: relative; display: flex; flex-direction: column; }
+    .product-card:hover { border-color: var(--violet-light); box-shadow: 0 8px 32px rgba(123,47,247,0.13); transform: translateY(-5px); }
+    .product-badge { position: absolute; top: 12px; left: 12px; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; z-index: 2; }
+    .badge-new { background: var(--blue); color: white; }
+    .badge-promo { background: #ef4444; color: white; }
+    .badge-best { background: var(--violet); color: white; }
+    .product-img { height: 210px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #f0f4ff 0%, #e8ecff 100%); padding: 20px; transition: transform 0.3s; overflow: hidden; }
+    .product-card:hover .product-img { transform: scale(1.03); }
+    .product-img img { max-height: 170px; max-width: 100%; object-fit: contain; filter: drop-shadow(0 4px 16px rgba(0,0,0,0.15)); transition: transform 0.3s; }
+    .product-card:hover .product-img img { transform: scale(1.08); }
+    .product-info { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; }
+    .product-brand { font-size: 0.7rem; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .product-name { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--black); margin-bottom: 6px; line-height: 1.3; }
+    .product-stars { color: #f59e0b; font-size: 0.8rem; margin-bottom: 10px; }
+    .product-price-row { display: flex; align-items: center; gap: 10px; margin-top: auto; margin-bottom: 12px; }
+    .price-main { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.2rem; color: var(--blue-dark); }
+    .price-old { font-size: 0.82rem; color: var(--gray); text-decoration: line-through; }
+    .price-discount { font-size: 0.72rem; font-weight: 700; color: #ef4444; }
+    .add-to-cart { width: 100%; background: var(--blue-dark); color: white; border: none; padding: 11px; border-radius: 8px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.04em; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .add-to-cart:hover { background: var(--violet); transform: translateY(-1px); }
+
+    /* FEATURES */
+    .features-section { background: var(--blue-dark); padding: 44px 40px; }
+    .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .feature-item { display: flex; align-items: flex-start; gap: 16px; padding: 24px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); transition: all 0.2s; }
+    .feature-item:hover { background: rgba(255,255,255,0.1); }
+    .feature-icon { width: 44px; height: 44px; flex-shrink: 0; }
+    .feature-icon img { width: 100%; height: 100%; object-fit: contain; filter: brightness(0) invert(1); opacity: 0.85; }
+    .feature-text h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.92rem; color: white; margin-bottom: 4px; }
+    .feature-text p { font-size: 0.78rem; color: rgba(255,255,255,0.6); line-height: 1.5; }
+
+    /* BRANDS */
+    .brands-section { background: var(--white); padding: 40px; }
+    .brands-title { text-align: center; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--gray); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 28px; }
+    .brands-row { display: flex; align-items: center; justify-content: space-around; gap: 20px; flex-wrap: wrap; }
+    .brand-item { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.3rem; color: #c5c8d8; transition: color 0.2s; cursor: pointer; letter-spacing: -0.02em; text-decoration: none; }
+    .brand-item:hover { color: var(--blue); }
+
+    /* FOOTER */
+    footer { background: var(--black); color: rgba(255,255,255,0.7); padding: 56px 40px 24px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+    .footer-brand p { margin-top: 14px; font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.5); max-width: 280px; }
+    .footer-socials { display: flex; gap: 10px; margin-top: 20px; }
+    .social-btn { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 1rem; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+    .social-btn:hover { background: var(--violet); border-color: var(--violet); }
+    .footer-col h5 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.9rem; color: white; margin-bottom: 18px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--violet-light); }
+    .footer-contact-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; font-size: 0.85rem; color: rgba(255,255,255,0.5); }
+    .footer-contact-item span:first-child { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+    .footer-bottom a { color: var(--violet-light); text-decoration: none; }
+
+    @media (max-width: 1100px) {
+      .categories-grid { grid-template-columns: repeat(3, 1fr); }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 700px) {
+      header { padding: 12px 16px; flex-wrap: wrap; }
+      .hero { height: auto; min-height: 360px; }
+      .hero-slide { padding: 40px 20px 60px; }
+      .hero h1 { font-size: 2rem; }
+      .hero-product-img { height: 60%; opacity: 0.3; right: 0; }
+      nav { padding: 0 16px; overflow-x: auto; }
+      .section, .promo-banner, .brands-section { padding: 40px 16px; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: 1fr; }
+      .promo-banner { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .topbar { padding: 6px 16px; font-size: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>📦 Livraison gratuite dès 200 DT d'achat</span>
+  <div>
+    <a href="#">Suivre ma commande</a>
+    <a href="#">Aide</a>
+    <a href="#">Devenir vendeur</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <a href="index.html" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 36 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="1" width="28" height="40" rx="5" fill="#0d2a6e"/>
+        <rect x="7" y="5" width="22" height="30" rx="2" fill="#e8ecff"/>
+        <circle cx="18" cy="38" r="2" fill="#7b2ff7"/>
+        <path d="M14 3h8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <div class="logo-main">
+        <span class="logo-t">T</span>
+        <span class="logo-amp">&amp;</span>
+        <span class="logo-h">H</span>
+      </div>
+      <div class="logo-store">STORE</div>
+    </div>
+  </a>
+
+  <div class="search-bar">
+    <input type="text" placeholder="Rechercher un produit, une marque…" />
+    <button>🔍</button>
+  </div>
+
+  <div class="header-icons">
+    <a class="header-icon" href="compte.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Compte
+    </a>
+    <a class="header-icon" href="favoris.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      Favoris
+    </a>
+    <a class="header-icon cart-badge" href="panier.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span>3</span>
+      Panier
+    </a>
+  </div>
+</header>
+
+<!-- NAVBAR -->
+<nav>
+  <button class="nav-cat-btn" onclick="window.location='categories.html'">
+    ☰ &nbsp;Catégories
+  </button>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Accueil</a></li>
+    <li><a href="smartphones.html">Smartphones</a></li>
+    <li><a href="electronique.html">Électronique</a></li>
+    <li><a href="informatique.html">Informatique</a></li>
+    <li><a href="accessoires.html">Accessoires</a></li>
+    <li><a href="apropos.html">À propos</a></li>
+  </ul>
+  <div class="nav-promo">🔥 Flash Sale — jusqu'à -40%</div>
+</nav>
+
+<!-- HERO SLIDER WITH VIDEO BACKGROUND -->
+<section class="hero hero-video-bg">
+  <video class="hero-video-full" autoplay muted loop playsinline>
+    <source src="images/0524.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  
+  <div class="hero-slide active">
+    <div class="hero-content">
+      <div class="hero-badge">Nouveauté 2025</div>
+      <h1>iPhone 15 Pro<br/><span>Titanium Series</span></h1>
+      <p>Découvrez la puissance du chip A17 Pro. Design titanium ultra-léger. Disponible maintenant.</p>
+      <a href="smartphones.html" class="hero-btn">Découvrir →</a>
+    </div>
+  </div>
+  
+  <div class="hero-dots" style="display:none;"></div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section categories-section">
+  <div class="section-header">
+    <div class="section-title">Nos Catégories</div>
+    <a href="categories.html" class="see-all">Tout voir</a>
+  </div>
+  <div class="categories-grid">
+    <a class="cat-card" href="smartphones.html">
+      <div class="cat-icon" style="background:#e8f0fe;">
+        <img src="images/cat-smartphone.png" alt="Smartphones"
+             onerror="this.style.display='none'; this.parentElement.innerHTML='📱'"/>
+      </div>
+      <div class="cat-label">Smartphones</div>
+      <div class="cat-count">48 produits</div>
+    </a>
+    <a class="cat-card" href="electronique.html">
+      <div class="cat-icon" style="background:#f3e8ff;">
+        <img src="images/cat-watch.png" alt="Montres connectées"
+             onerror="this.style.display='none'; this.parentElement.innerHTML='⌚'"/>
+      </div>
+      <div class="cat-label">Montres connectées</div>
+      <div class="cat-count">24 produits</div>
+    </a>
+    <a class="cat-card" href="accessoires.html">
+      <div class="cat-icon" style="background:#e0f2fe;">
+        <img src="images/cat-audio.png" alt="Audio"
+             onerror="this.style.display='none'; this.parentElement.innerHTML='🎧'"/>
+      </div>
+      <div class="cat-label">Audio & Écouteurs</div>
+      <div class="cat-count">35 produits</div>
+    </a>
+    <a class="cat-card" href="informatique.html">
+      <div class="cat-icon" style="background:#fce7f3;">
+        <img src="images/cat-laptop.png" alt="Informatique"
+             onerror="this.style.display='none'; this.parentElement.innerHTML='💻'"/>
+      </div>
+      <div class="cat-label">Informatique</div>
+      <div class="cat-count">18 produits</div>
+    </a>
+    <a class="cat-card" href="accessoires.html">
+      <div class="cat-icon" style="background:#ecfdf5;">
+        <img src="images/cat-accessories.png" alt="Accessoires"
+             onerror="this.style.display='none'; this.parentElement.innerHTML='🔌'"/>
+      </div>
+      <div class="cat-label">Accessoires</div>
+      <div class="cat-count">62 produits</div>
+    </a>
+    <a class="cat-card" href="electronique.html">
+      <div class="cat-icon" style="background:#fff7ed;">
+        <img src="images/cat-tablet.png" alt="Tablettes"
+             onerror="this.style.display='none'; this.parentElement.innerHTML='🖥️'"/>
+      </div>
+      <div class="cat-label">Tablettes & TV</div>
+      <div class="cat-count">20 produits</div>
+    </a>
+  </div>
+</section>
+
+<!-- PROMO BANNERS -->
+<div class="promo-banner">
+  <div class="promo-card promo-card-main">
+    <div class="promo-tag">Offre exclusive</div>
+    <h2>Jusqu'à -40% sur<br/>les Smartphones</h2>
+    <p>Seulement ce weekend — Profitez de nos meilleures offres.</p>
+    <a href="smartphones.html" class="promo-btn">Voir les offres →</a>
+    <img class="promo-product-img" src="images/promo-phone.png" alt=""
+         onerror="this.style.display='none'"/>
+  </div>
+  <div class="promo-card promo-card-secondary">
+    <div class="promo-tag">Nouveauté</div>
+    <h2>AirPods Pro 3</h2>
+    <p>Venez découvrir le nouveau modèle en boutique.</p>
+    <a href="accessoires.html" class="promo-btn" style="color: var(--violet);">Découvrir →</a>
+    <img class="promo-product-img" src="images/airpods-pro-2.png" alt=""
+         onerror="this.style.display='none'"/>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section products-section">
+  <div class="section-header">
+    <div class="section-title">Produits Populaires</div>
+    <a href="produits.html" class="see-all">Tout voir</a>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card" style="cursor:pointer" onclick="window.location='produit-iphone15.html'">
+      <span class="product-badge badge-new">Nouveau</span>
+      <div class="product-img">
+        <!-- Place your image at images/iphone-15-pro-max-card.png OR use the fallback below -->
+        <img src="images/iphone-15-pro-max-card.jpg" alt="iPhone 15 Pro Max"
+             onerror="this.src='https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-select-202309?wid=470&hei=556&fmt=jpeg&qlt=95&.v=1692923777972'"/>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Apple</div>
+        <div class="product-name">iPhone 15 Pro Max 256 Go</div>
+        <div class="product-stars">★★★★★ <span style="color:#888;font-size:0.75rem">(128)</span></div>
+        <div class="product-price-row">
+          <span class="price-main">4 299 DT</span>
+          <span class="price-old">4 799 DT</span>
+          <span class="price-discount">-10%</span>
+        </div>
+        <button class="add-to-cart" onclick="event.stopPropagation()">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+
+    <div class="product-card" style="cursor:pointer" onclick="window.location='produit-watch9.html'">
+      <span class="product-badge badge-best">Bestseller</span>
+      <div class="product-img">
+        <img src="images/apple-watch-series9.jpg" alt="Apple Watch Series 9"
+             onerror="this.src='https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MR9A3ref_VW_34FR+watch-45-alum-midnight-nc-9s_VW_34FR_WF_CO?wid=700&hei=700&fmt=png-alpha&.v=1693329895542'"/>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Apple</div>
+        <div class="product-name">Apple Watch Series 9 45mm</div>
+        <div class="product-stars">★★★★★ <span style="color:#888;font-size:0.75rem">(94)</span></div>
+        <div class="product-price-row">
+          <span class="price-main">1 850 DT</span>
+        </div>
+        <button class="add-to-cart" onclick="event.stopPropagation()">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+
+    <div class="product-card" style="cursor:pointer" onclick="window.location='produit-airpods.html'">
+      <span class="product-badge badge-promo">-25%</span>
+      <div class="product-img">
+        <img src="images/airpods-pro-2-card.png" alt="AirPods Pro 2"
+             onerror="this.src='https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MQD83?wid=470&hei=556&fmt=jpeg&qlt=95&.v=1660803972361'"/>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Apple</div>
+        <div class="product-name">AirPods Pro 2ème génération</div>
+        <div class="product-stars">★★★★☆ <span style="color:#888;font-size:0.75rem">(217)</span></div>
+        <div class="product-price-row">
+          <span class="price-main">749 DT</span>
+          <span class="price-old">999 DT</span>
+          <span class="price-discount">-25%</span>
+        </div>
+        <button class="add-to-cart" onclick="event.stopPropagation()">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+
+    <div class="product-card" style="cursor:pointer" onclick="window.location='produit-s24ultra.html'">
+      <span class="product-badge badge-new">Nouveau</span>
+      <div class="product-img">
+        <img src="images/samsung-s24-ultra.jpg" alt="Samsung Galaxy S24 Ultra"
+             onerror="this.src='https://image-us.samsung.com/SamsungUS/home/mobile/galaxy-s/buy-galaxy-s24-ultra/01192024/tab/all-galaxy-s24-ultra-titanium-gray.jpg?$product-details-jpg$'"/>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Samsung</div>
+        <div class="product-name">Galaxy S24 Ultra 512 Go</div>
+        <div class="product-stars">★★★★★ <span style="color:#888;font-size:0.75rem">(85)</span></div>
+        <div class="product-price-row">
+          <span class="price-main">3 990 DT</span>
+          <span class="price-old">4 499 DT</span>
+          <span class="price-discount">-11%</span>
+        </div>
+        <button class="add-to-cart" onclick="event.stopPropagation()">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+
+    <div class="product-card" style="cursor:pointer" onclick="window.location='produit-buds2pro.html'">
+      <div class="product-img">
+        <img src="images/samsung-buds2pro.png" alt="Samsung Galaxy Buds2 Pro"
+             onerror="this.src='https://image-us.samsung.com/SamsungUS/home/mobile/galaxy-buds/all-galaxy-buds2-pro/07282022/01-galaxy-buds2-pro-white.jpg?$product-details-jpg$'"/>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Samsung</div>
+        <div class="product-name">Galaxy Buds2 Pro</div>
+        <div class="product-stars">★★★★☆ <span style="color:#888;font-size:0.75rem">(63)</span></div>
+        <div class="product-price-row">
+          <span class="price-main">489 DT</span>
+          <span class="price-old">649 DT</span>
+          <span class="price-discount">-25%</span>
+        </div>
+        <button class="add-to-cart" onclick="event.stopPropagation()">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+
+    <div class="product-card" style="cursor:pointer" onclick="window.location='produit-redmiwatch4.html'">
+      <span class="product-badge badge-best">Populaire</span>
+      <div class="product-img">
+        <img src="images/redmi-watch-4.jpg" alt="Redmi Watch 4 Pro"
+             onerror="this.src='https://i02.appmifile.com/mi-com-product/fly-birds/redmi-watch-4/en/redmi-watch-4-kv.png'"/>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Xiaomi</div>
+        <div class="product-name">Redmi Watch 4 Pro</div>
+        <div class="product-stars">★★★★☆ <span style="color:#888;font-size:0.75rem">(41)</span></div>
+        <div class="product-price-row">
+          <span class="price-main">249 DT</span>
+        </div>
+        <button class="add-to-cart" onclick="event.stopPropagation()">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+
+    <div class="product-card" style="cursor:pointer" onclick="window.location='produit-redminote13.html'">
+      <span class="product-badge badge-promo">-30%</span>
+      <div class="product-img">
+        <img src="images/redmi-note13-pro.jpg" alt="Redmi Note 13 Pro"
+             onerror="this.src='https://i02.appmifile.com/mi-com-product/fly-birds/redmi-note-13-pro-plus/en/01.png'"/>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Xiaomi</div>
+        <div class="product-name">Redmi Note 13 Pro 256 Go</div>
+        <div class="product-stars">★★★★☆ <span style="color:#888;font-size:0.75rem">(156)</span></div>
+        <div class="product-price-row">
+          <span class="price-main">699 DT</span>
+          <span class="price-old">999 DT</span>
+          <span class="price-discount">-30%</span>
+        </div>
+        <button class="add-to-cart" onclick="event.stopPropagation()">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+
+    <div class="product-card" style="cursor:pointer" onclick="window.location='produit-macbook.html'">
+      <div class="product-img">
+        <img src="images/macbook-air-m3.png" alt="MacBook Air M3"
+             onerror="this.src='https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mba13-midnight-select-202402?wid=470&hei=556&fmt=jpeg&qlt=95&.v=1708367688034'"/>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Apple</div>
+        <div class="product-name">MacBook Air M3 13" 8 Go</div>
+        <div class="product-stars">★★★★★ <span style="color:#888;font-size:0.75rem">(72)</span></div>
+        <div class="product-price-row">
+          <span class="price-main">5 199 DT</span>
+        </div>
+        <button class="add-to-cart" onclick="event.stopPropagation()">🛒 Ajouter au panier</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" style="width:40px;height:40px;opacity:0.85">
+          <path d="M5 8h14M5 8a2 2 0 010-4h14a2 2 0 010 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
+        </svg>
+      </div>
+      <div class="feature-text">
+        <h4>Livraison Rapide</h4>
+        <p>Livraison à domicile en 24–48h partout en Tunisie. Gratuite dès 200 DT.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" style="width:40px;height:40px;opacity:0.85">
+          <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+        </svg>
+      </div>
+      <div class="feature-text">
+        <h4>Paiement Sécurisé</h4>
+        <p>CB, virement, paiement à la livraison, ou en 3× sans frais.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" style="width:40px;height:40px;opacity:0.85">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="feature-text">
+        <h4>Garantie Officielle</h4>
+        <p>Tous nos produits sont garantis 1 an avec SAV disponible.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" style="width:40px;height:40px;opacity:0.85">
+          <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.24"/>
+        </svg>
+      </div>
+      <div class="feature-text">
+        <h4>Retours Faciles</h4>
+        <p>30 jours pour changer d'avis. Retour gratuit sans conditions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="brands-section">
+  <div class="brands-title">Nos marques partenaires</div>
+  <div class="brands-row">
+    <a class="brand-item" href="smartphones.html?brand=apple">Apple</a>
+    <a class="brand-item" href="smartphones.html?brand=samsung">Samsung</a>
+    <a class="brand-item" href="smartphones.html?brand=xiaomi">Xiaomi</a>
+    <a class="brand-item" href="smartphones.html?brand=huawei">Huawei</a>
+    <a class="brand-item" href="electronique.html?brand=sony">Sony</a>
+    <a class="brand-item" href="smartphones.html?brand=oppo">Oppo</a>
+    <a class="brand-item" href="smartphones.html?brand=oneplus">OnePlus</a>
+    <a class="brand-item" href="accessoires.html?brand=jbl">JBL</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-main">
+        <span class="logo-t">T</span>
+        <span class="logo-amp">&amp;</span>
+        <span class="logo-h">H</span>
+      </div>
+      <div class="logo-store">STORE</div>
+      <p>Votre destination high-tech en Tunisie. Smartphones, montres connectées, audio et accessoires premium.</p>
+      <div class="footer-socials">
+        <a class="social-btn" href="https://facebook.com" target="_blank">📘</a>
+        <a class="social-btn" href="https://instagram.com" target="_blank">📸</a>
+        <a class="social-btn" href="https://youtube.com" target="_blank">▶️</a>
+        <a class="social-btn" href="https://twitter.com" target="_blank">🐦</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Service Client</h5>
+      <ul>
+        <li><a href="compte.html">Mon compte</a></li>
+        <li><a href="#">Suivre ma commande</a></li>
+        <li><a href="#">Retours & échanges</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Garanties</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Livraison & Paiement</h5>
+      <ul>
+        <li><a href="#">Modes de livraison</a></li>
+        <li><a href="#">Délais & tarifs</a></li>
+        <li><a href="#">Paiement en ligne</a></li>
+        <li><a href="#">Paiement à la livraison</a></li>
+        <li><a href="#">Paiement en 3×</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <div class="footer-contact-item"><span>📍</span><span>Avenue Habib Bourguiba, Tunis, Tunisie</span></div>
+      <div class="footer-contact-item"><span>📞</span><span>+216 XX XXX XXX</span></div>
+      <div class="footer-contact-item"><span>✉️</span><span>contact@thandstore.tn</span></div>
+      <div class="footer-contact-item"><span>🕐</span><span>Lun–Sam : 9h00 – 20h00</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 T & H Store. Tous droits réservés.</span>
+    <span>
+      <a href="#">Mentions légales</a> &nbsp;·&nbsp;
+      <a href="#">Confidentialité</a> &nbsp;·&nbsp;
+      <a href="#">CGV</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots   = document.querySelectorAll('.hero-dot');
+  function goSlide(n) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+  setInterval(() => goSlide((current + 1) % slides.length), 4000);
+</script>
+
+<!-- FIGMA LINK -->
+<div style="background:#0d2a6e; padding:20px; text-align:center;">
+  <a href="https://www.figma.com/design/aZ4R6o3PpzzGjlLjdjS8h7/Untitled?node-id=0-1&t=9DTdH11PpVTXbwEy-1" 
+     target="_blank"
+     style="
+        color:white;
+        font-family:'Montserrat', sans-serif;
+        font-weight:700;
+        text-decoration:none;
+        font-size:1rem;
+        background:#7b2ff7;
+        padding:12px 24px;
+        border-radius:8px;
+        display:inline-block;
+        transition:0.3s;
+     "
+     onmouseover="this.style.background='#9d5cff'"
+     onmouseout="this.style.background='#7b2ff7'">
+     🎨 Voir notre design Figma
+  </a>
+</div>
+
+</body>
+</html>
